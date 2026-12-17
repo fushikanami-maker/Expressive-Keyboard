@@ -25,11 +25,13 @@ android {
         targetSdk = 35
         versionCode = 44
         versionName = "11.3.2"
+        resConfigs("en", "vi")                              // ← THÊM: chỉ giữ tiếng Anh + Việt
+        ndk { abiFilters += "arm64-v8a" }                   // ← THÊM: chỉ build cho chip 64-bit
         vectorDrawables {
             useSupportLibrary = true
         }
-        // в APK остаются только нужные языки ресурсов библиотек
-        resourceConfigurations += listOf("ru", "en")
+        // trong APK chỉ giữ tài nguyên thư viện tiếng Anh + Việt
+        resourceConfigurations += listOf("en", "vi")        // ← SỬA: đổi "ru" thành "vi"
 
         // ключи GIF-сервисов — из local.properties (он не попадает в git): KLIPY_API_KEY=… и/или GIPHY_API_KEY=…
         val local = Properties().apply {
