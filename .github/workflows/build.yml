@@ -1,44 +1,30 @@
-name: Build APK
+name: Build Telex APK
 
 on:
-  push:
-    branches: [ "main", "master" ]
-  pull_request:
   workflow_dispatch:
-
-permissions:
-  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
+      - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Android setup
-        uses: ./.github/actions/android-setup
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: gradle
 
-      - name: Build Release APK (fast, recommended)
-        continue-on-error: true
-        run: ./gradlew assembleRelease --stacktrace
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
 
-      - name: Build Debug APK
-        run: ./gradlew assembleDebug --stacktrace
+      - name: Build Release APK
+        run: ./gradlew assembleRelease
 
-      - name: Upload Release APK
-        if: always()
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: ExpressiveKeyboard-release-apk
+          name: ExpressiveKeyboard-Release
           path: app/build/outputs/apk/release/*.apk
-          if-no-files-found: warn
-
-      - name: Upload Debug APK
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: ExpressiveKeyboard-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
-          if-no-files-found: warn
